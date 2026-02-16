@@ -45,6 +45,7 @@ func TestCreateProductUC_Execute_with_repository_failure_in_find_by_name(t *test
 	// assert
 	require.NotNil(t, err)
 	require.Nil(t, p)
+	repo.AssertNotCalled(t, "Save", mock.Anything)
 }
 
 func TestCreateProductUC_Execute_with_repository_failure_in_save(t *testing.T) {

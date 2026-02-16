@@ -28,34 +28,34 @@ type PgBunRepository struct {
 	db *bun.DB
 }
 
-func (r *PgBunRepository) Save(product *domain.Product) (*domain.Product, error) {
+func (r *PgBunRepository) Save(ctx context.Context, product *domain.Product) (*domain.Product, error) {
 	pgProduct := fromDomain(product)
-	_, err := r.db.NewInsert().Model(pgProduct).Exec(context.Background())
+	_, err := r.db.NewInsert().Model(pgProduct).Exec(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return pgProduct.toDomain(), nil
+	return pgProduct.toDomain()
 }
 
-func (r *PgBunRepository) FindByName(name string) (*domain.Product, error) {
+func (r *PgBunRepository) FindByName(ctx context.Context, name string) (*domain.Product, error) {
 	var p pgProduct
-	err := r.db.NewSelect().Model(&p).Where("name = ?", name).Limit(1).Scan(context.Background())
+	err := r.db.NewSelect().Model(&p).Where("name = ?", name).Limit(1).Scan(ctx)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil, nil
 		}
 		return nil, err
 	}
-	return p.toDomain(), nil
+	return p.toDomain()
 }
 
-func (r *PgBunRepository) Update(product *domain.Product) (*domain.Product, error) {
+func (r *PgBunRepository) Update(ctx context.Context, product *domain.Product) (*domain.Product, error) {
 	p := fromDomain(product)
-	_, err := r.db.NewUpdate().Model(p).Where("id = ?", p.ID).Exec(context.Background())
+	_, err := r.db.NewUpdate().Model(p).Where("id = ?", p.ID).Exec(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return p.toDomain(), nil
+	return p.toDomain()
 }
 
 func NewPgBunRepository(db *bun.DB) *PgBunRepository {
@@ -63,12 +63,12 @@ func NewPgBunRepository(db *bun.DB) *PgBunRepository {
 }
 
 // Insert with ON CONFLICT DO NOTHING is not desired; we assume Save is for new records
-func (p *pgProduct) toDomain() *domain.Product {
+func (p *pgProduct) toDomain() (*domain.Product, error) {
 	product, err := domain.RehidrateProduct(p.ID, p.Name, p.Price, p.CreatedAt, p.UpdatedAt)
 	if err != nil {
-		panic(err) // This should never happen, as we assume the DB data is valid
+		return nil, err
 	}
-	return product
+	return product, nil
 }
 
 func fromDomain(d *domain.Product) *pgProduct {

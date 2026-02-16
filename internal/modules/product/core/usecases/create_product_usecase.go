@@ -1,6 +1,7 @@
 package usecases
 
 import (
+	"context"
 	"fmt"
 	"github.com/axeltaglia/hexagonal1/internal/modules/product/core/domain"
 	"github.com/axeltaglia/hexagonal1/internal/modules/product/core/ports/in"
@@ -11,10 +12,10 @@ type createProductUC struct {
 	repo out.ProductRepository
 }
 
-func (uc *createProductUC) Execute(dto in.CreateProductDTO) (*domain.Product, error) {
-	existent, err := uc.repo.FindByName(dto.Name)
+func (uc *createProductUC) Execute(ctx context.Context, dto in.CreateProductDTO) (*domain.Product, error) {
+	existent, err := uc.repo.FindByName(ctx, dto.Name)
 	if err != nil {
-		return nil, err
+		return nil, ErrRepositoryFailure
 	}
 
 	if existent != nil {
@@ -23,12 +24,12 @@ func (uc *createProductUC) Execute(dto in.CreateProductDTO) (*domain.Product, er
 
 	product, err := domain.NewProduct(dto.Name, dto.Price)
 	if err != nil {
-		return nil, fmt.Errorf("%w: %v", ErrInvalidProductData, err)
+		return nil, fmt.Errorf("%w: %w", ErrInvalidProductData, err)
 	}
 
-	savedProduct, err := uc.repo.Save(product)
+	savedProduct, err := uc.repo.Save(ctx, product)
 	if err != nil {
-		return nil, err
+		return nil, ErrRepositoryFailure
 	}
 
 	return savedProduct, nil

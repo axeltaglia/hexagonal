@@ -38,7 +38,7 @@ func (h *CreateProductHandler) Handle(ctx fiber.Ctx) error {
 		_ = ctx.Status(fiber.StatusBadRequest).JSON(fiber.Map{
 			"error": "invalid request payload",
 		})
-		return err
+		return nil
 	}
 
 	// Validate request
@@ -48,7 +48,7 @@ func (h *CreateProductHandler) Handle(ctx fiber.Ctx) error {
 		_ = ctx.Status(fiber.StatusBadRequest).JSON(fiber.Map{
 			"error": "validation failed",
 		})
-		return err
+		return nil
 	}
 
 	dto := in.CreateProductDTO{
@@ -57,7 +57,7 @@ func (h *CreateProductHandler) Handle(ctx fiber.Ctx) error {
 	}
 
 	// Execute use case
-	product, err := h.uc.Execute(dto)
+	product, err := h.uc.Execute(ctx.Context(), dto)
 
 	// Handle use case errors
 	if err != nil {

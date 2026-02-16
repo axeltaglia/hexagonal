@@ -45,8 +45,7 @@ func NewPgGormRepository(db *gorm.DB) *PgGormRepository {
 	return &PgGormRepository{db: db}
 }
 
-func (r *PgGormRepository) Save(product *domain.Product) (*domain.Product, error) {
-	ctx := context.Background()
+func (r *PgGormRepository) Save(ctx context.Context, product *domain.Product) (*domain.Product, error) {
 	gp := fromDomainGORM(product)
 	if err := r.db.WithContext(ctx).Create(gp).Error; err != nil {
 		return nil, err
@@ -54,8 +53,7 @@ func (r *PgGormRepository) Save(product *domain.Product) (*domain.Product, error
 	return gp.toDomain()
 }
 
-func (r *PgGormRepository) FindByName(name string) (*domain.Product, error) {
-	ctx := context.Background()
+func (r *PgGormRepository) FindByName(ctx context.Context, name string) (*domain.Product, error) {
 	var gp Product
 	if err := r.db.WithContext(ctx).Where("name = ?", name).First(&gp).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -66,8 +64,7 @@ func (r *PgGormRepository) FindByName(name string) (*domain.Product, error) {
 	return gp.toDomain()
 }
 
-func (r *PgGormRepository) Update(product *domain.Product) (*domain.Product, error) {
-	ctx := context.Background()
+func (r *PgGormRepository) Update(ctx context.Context, product *domain.Product) (*domain.Product, error) {
 	gp := fromDomainGORM(product)
 	if err := r.db.WithContext(ctx).Save(gp).Error; err != nil {
 		return nil, err
