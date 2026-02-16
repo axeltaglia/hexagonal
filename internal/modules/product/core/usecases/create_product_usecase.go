@@ -1,6 +1,7 @@
 package usecases
 
 import (
+	"fmt"
 	"github.com/axeltaglia/hexagonal1/internal/modules/product/core/domain"
 	"github.com/axeltaglia/hexagonal1/internal/modules/product/core/ports/in"
 	"github.com/axeltaglia/hexagonal1/internal/modules/product/core/ports/out"
@@ -22,7 +23,7 @@ func (uc *createProductUC) Execute(dto in.CreateProductDTO) (*domain.Product, er
 
 	product, err := domain.NewProduct(dto.Name, dto.Price)
 	if err != nil {
-		return nil, ErrInvalidProductData
+		return nil, fmt.Errorf("%w: %v", ErrInvalidProductData, err)
 	}
 
 	savedProduct, err := uc.repo.Save(product)

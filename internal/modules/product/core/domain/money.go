@@ -4,8 +4,8 @@ import "strconv"
 
 type Money int64
 
-func (m *Money) ToString() string {
-	return "$" + strconv.FormatInt(int64(*m), 10)
+func (m Money) ToString() string {
+	return "$" + strconv.FormatInt(int64(m), 10)
 }
 
 func NewMoney(money int64) (Money, error) {
