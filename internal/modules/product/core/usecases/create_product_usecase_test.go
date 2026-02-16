@@ -1,6 +1,7 @@
 package usecases_test
 
 import (
+	"context"
 	"github.com/axeltaglia/hexagonal1/internal/modules/product/core/domain"
 	"github.com/axeltaglia/hexagonal1/internal/modules/product/core/ports/in"
 	"github.com/axeltaglia/hexagonal1/internal/modules/product/core/usecases"
@@ -16,10 +17,10 @@ func TestCreateProductUC_Execute_with_product_already_exists_error(t *testing.T)
 	repo := mocks.NewProductRepository(t)
 	uc := usecases.NewCreateProductUseCase(repo)
 	existent, errP := domain.NewProduct("repeated", 100)
-	repo.On("FindByName", "repeated").Return(existent, nil).Once()
+	repo.On("FindByName", mock.Anything, "repeated").Return(existent, nil).Once()
 
 	// act
-	p, err := uc.Execute(in.CreateProductDTO{
+	p, err := uc.Execute(context.Background(), in.CreateProductDTO{
 		Name:  "repeated",
 		Price: 100,
 	})
@@ -37,7 +38,7 @@ func TestCreateProductUC_Execute_with_repository_failure_in_find_by_name(t *test
 	repo.On("FindByName", mock.Anything).Return(nil, assert.AnError).Once()
 
 	// act
-	p, err := uc.Execute(in.CreateProductDTO{
+	p, err := uc.Execute(context.Background(), in.CreateProductDTO{
 		Name:  "p1",
 		Price: 100,
 	})
@@ -56,7 +57,7 @@ func TestCreateProductUC_Execute_with_repository_failure_in_save(t *testing.T) {
 	repo.On("Save", mock.Anything).Return(nil, assert.AnError).Once()
 
 	// act
-	p, err := uc.Execute(in.CreateProductDTO{
+	p, err := uc.Execute(context.Background(), in.CreateProductDTO{
 		Name:  "p1",
 		Price: 100,
 	})
@@ -73,7 +74,7 @@ func TestCreateProductUC_Execute_with_invalid_data(t *testing.T) {
 	repo.On("FindByName", "esteesunnombremuylaaaaargo").Return(nil, nil).Once()
 
 	// act
-	p, err := uc.Execute(in.CreateProductDTO{
+	p, err := uc.Execute(context.Background(), in.CreateProductDTO{
 		Name:  "esteesunnombremuylaaaaargo",
 		Price: 100,
 	})
@@ -94,7 +95,7 @@ func TestCreateProductUC_Execute_with_success_creation(t *testing.T) {
 	}, nil).Once()
 
 	// act
-	execute, err := uc.Execute(in.CreateProductDTO{
+	execute, err := uc.Execute(context.Background(), in.CreateProductDTO{
 		Name:  "new",
 		Price: 100,
 	})

@@ -3,6 +3,8 @@
 package mocks
 
 import (
+	context "context"
+
 	domain "github.com/axeltaglia/hexagonal1/internal/modules/product/core/domain"
 	in "github.com/axeltaglia/hexagonal1/internal/modules/product/core/ports/in"
 
@@ -14,9 +16,9 @@ type ICreateProductUseCase struct {
 	mock.Mock
 }
 
-// Execute provides a mock function with given fields: dto
-func (_m *ICreateProductUseCase) Execute(dto in.CreateProductDTO) (*domain.Product, error) {
-	ret := _m.Called(dto)
+// Execute provides a mock function with given fields: ctx, dto
+func (_m *ICreateProductUseCase) Execute(ctx context.Context, dto in.CreateProductDTO) (*domain.Product, error) {
+	ret := _m.Called(ctx, dto)
 
 	if len(ret) == 0 {
 		panic("no return value specified for Execute")
@@ -24,19 +26,19 @@ func (_m *ICreateProductUseCase) Execute(dto in.CreateProductDTO) (*domain.Produ
 
 	var r0 *domain.Product
 	var r1 error
-	if rf, ok := ret.Get(0).(func(in.CreateProductDTO) (*domain.Product, error)); ok {
-		return rf(dto)
+	if rf, ok := ret.Get(0).(func(context.Context, in.CreateProductDTO) (*domain.Product, error)); ok {
+		return rf(ctx, dto)
 	}
-	if rf, ok := ret.Get(0).(func(in.CreateProductDTO) *domain.Product); ok {
-		r0 = rf(dto)
+	if rf, ok := ret.Get(0).(func(context.Context, in.CreateProductDTO) *domain.Product); ok {
+		r0 = rf(ctx, dto)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*domain.Product)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(in.CreateProductDTO) error); ok {
-		r1 = rf(dto)
+	if rf, ok := ret.Get(1).(func(context.Context, in.CreateProductDTO) error); ok {
+		r1 = rf(ctx, dto)
 	} else {
 		r1 = ret.Error(1)
 	}

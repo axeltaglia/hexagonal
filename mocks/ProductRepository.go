@@ -3,6 +3,8 @@
 package mocks
 
 import (
+	context "context"
+
 	domain "github.com/axeltaglia/hexagonal1/internal/modules/product/core/domain"
 	mock "github.com/stretchr/testify/mock"
 )
@@ -12,9 +14,9 @@ type ProductRepository struct {
 	mock.Mock
 }
 
-// FindByName provides a mock function with given fields: name
-func (_m *ProductRepository) FindByName(name string) (*domain.Product, error) {
-	ret := _m.Called(name)
+// FindByName provides a mock function with given fields: ctx, name
+func (_m *ProductRepository) FindByName(ctx context.Context, name string) (*domain.Product, error) {
+	ret := _m.Called(ctx, name)
 
 	if len(ret) == 0 {
 		panic("no return value specified for FindByName")
@@ -22,19 +24,19 @@ func (_m *ProductRepository) FindByName(name string) (*domain.Product, error) {
 
 	var r0 *domain.Product
 	var r1 error
-	if rf, ok := ret.Get(0).(func(string) (*domain.Product, error)); ok {
-		return rf(name)
+	if rf, ok := ret.Get(0).(func(context.Context, string) (*domain.Product, error)); ok {
+		return rf(ctx, name)
 	}
-	if rf, ok := ret.Get(0).(func(string) *domain.Product); ok {
-		r0 = rf(name)
+	if rf, ok := ret.Get(0).(func(context.Context, string) *domain.Product); ok {
+		r0 = rf(ctx, name)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*domain.Product)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(string) error); ok {
-		r1 = rf(name)
+	if rf, ok := ret.Get(1).(func(context.Context, string) error); ok {
+		r1 = rf(ctx, name)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -42,9 +44,9 @@ func (_m *ProductRepository) FindByName(name string) (*domain.Product, error) {
 	return r0, r1
 }
 
-// Save provides a mock function with given fields: product
-func (_m *ProductRepository) Save(product *domain.Product) (*domain.Product, error) {
-	ret := _m.Called(product)
+// Save provides a mock function with given fields: ctx, product
+func (_m *ProductRepository) Save(ctx context.Context, product *domain.Product) (*domain.Product, error) {
+	ret := _m.Called(ctx, product)
 
 	if len(ret) == 0 {
 		panic("no return value specified for Save")
@@ -52,19 +54,19 @@ func (_m *ProductRepository) Save(product *domain.Product) (*domain.Product, err
 
 	var r0 *domain.Product
 	var r1 error
-	if rf, ok := ret.Get(0).(func(*domain.Product) (*domain.Product, error)); ok {
-		return rf(product)
+	if rf, ok := ret.Get(0).(func(context.Context, *domain.Product) (*domain.Product, error)); ok {
+		return rf(ctx, product)
 	}
-	if rf, ok := ret.Get(0).(func(*domain.Product) *domain.Product); ok {
-		r0 = rf(product)
+	if rf, ok := ret.Get(0).(func(context.Context, *domain.Product) *domain.Product); ok {
+		r0 = rf(ctx, product)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*domain.Product)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(*domain.Product) error); ok {
-		r1 = rf(product)
+	if rf, ok := ret.Get(1).(func(context.Context, *domain.Product) error); ok {
+		r1 = rf(ctx, product)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -72,9 +74,9 @@ func (_m *ProductRepository) Save(product *domain.Product) (*domain.Product, err
 	return r0, r1
 }
 
-// Update provides a mock function with given fields: product
-func (_m *ProductRepository) Update(product *domain.Product) (*domain.Product, error) {
-	ret := _m.Called(product)
+// Update provides a mock function with given fields: ctx, product
+func (_m *ProductRepository) Update(ctx context.Context, product *domain.Product) (*domain.Product, error) {
+	ret := _m.Called(ctx, product)
 
 	if len(ret) == 0 {
 		panic("no return value specified for Update")
@@ -82,19 +84,19 @@ func (_m *ProductRepository) Update(product *domain.Product) (*domain.Product, e
 
 	var r0 *domain.Product
 	var r1 error
-	if rf, ok := ret.Get(0).(func(*domain.Product) (*domain.Product, error)); ok {
-		return rf(product)
+	if rf, ok := ret.Get(0).(func(context.Context, *domain.Product) (*domain.Product, error)); ok {
+		return rf(ctx, product)
 	}
-	if rf, ok := ret.Get(0).(func(*domain.Product) *domain.Product); ok {
-		r0 = rf(product)
+	if rf, ok := ret.Get(0).(func(context.Context, *domain.Product) *domain.Product); ok {
+		r0 = rf(ctx, product)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*domain.Product)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(*domain.Product) error); ok {
-		r1 = rf(product)
+	if rf, ok := ret.Get(1).(func(context.Context, *domain.Product) error); ok {
+		r1 = rf(ctx, product)
 	} else {
 		r1 = ret.Error(1)
 	}
